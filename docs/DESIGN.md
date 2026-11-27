@@ -1,4 +1,4 @@
-# gradient-lab design notes
+# eigenvoid design notes
 
 This document records the mathematics behind the implementation. It is intentionally
 more precise than the README, because the point of the project is to show the derivations

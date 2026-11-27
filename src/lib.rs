@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #![forbid(unsafe_code)]
-//! `gradient-lab` is a small, dependency-free automatic differentiation engine
+//! `eigenvoid` is a small, dependency-free automatic differentiation engine
 //! with classical machine-learning models built on top of it.
 //!
 //! The core is a reverse-mode tape: every operation appends a node to a

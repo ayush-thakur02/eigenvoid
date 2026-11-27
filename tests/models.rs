@@ -3,15 +3,15 @@
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use gradient_lab::io::{load_model, save_model};
-use gradient_lab::kmeans::KMeans;
-use gradient_lab::models::{
+use eigenvoid::io::{load_model, save_model};
+use eigenvoid::kmeans::KMeans;
+use eigenvoid::models::{
     make_linear_data, make_logistic_data, LinearRegression, LogisticRegression,
     SoftmaxRegression,
 };
-use gradient_lab::optim::{Adam, Sgd};
-use gradient_lab::rng::Rng;
-use gradient_lab::tensor::Tensor;
+use eigenvoid::optim::{Adam, Sgd};
+use eigenvoid::rng::Rng;
+use eigenvoid::tensor::Tensor;
 
 #[test]
 fn linear_regression_reduces_loss() {
@@ -148,5 +148,5 @@ fn temporary_path() -> std::path::PathBuf {
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_nanos())
         .unwrap_or(0);
-    std::env::temp_dir().join(format!("gradient-lab-model-{nanos}.txt"))
+    std::env::temp_dir().join(format!("eigenvoid-model-{nanos}.txt"))
 }

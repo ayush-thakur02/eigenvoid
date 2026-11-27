@@ -4,7 +4,7 @@
 //! The format is deliberately simple and inspectable:
 //!
 //! ```text
-//! gradient-lab model v1
+//! eigenvoid model v1
 //! kind linear
 //! tensor w 2 2 1
 //! 1.0e0 2.0e0
@@ -20,7 +20,7 @@ use std::path::Path;
 use crate::tensor::Tensor;
 use crate::{Error, Result};
 
-const HEADER: &str = "gradient-lab model v1";
+const HEADER: &str = "eigenvoid model v1";
 
 /// Writes a model with a kind label and named tensors.
 pub fn save_model(path: &Path, kind: &str, tensors: &[(&str, &Tensor)]) -> Result<()> {
@@ -169,7 +169,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .map(|duration| duration.as_nanos())
             .unwrap_or(0);
-        std::env::temp_dir().join(format!("gradient-lab-{nanos}.model"))
+        std::env::temp_dir().join(format!("eigenvoid-{nanos}.model"))
     }
 
     #[test]
@@ -200,7 +200,7 @@ mod tests {
         let path = temporary_path();
         std::fs::write(
             &path,
-            "gradient-lab model v1\nkind linear\ntensor w 1 2\n1.0\nend\n",
+            "eigenvoid model v1\nkind linear\ntensor w 1 2\n1.0\nend\n",
         )
         .unwrap();
         assert!(load_model(&path).is_err());

@@ -1,4 +1,4 @@
-# gradient-lab
+# eigenvoid
 
 A small, dependency-free automatic differentiation engine and classical machine-learning
 toolkit written in Rust. The goal is to make every gradient rule inspectable: no tensor
@@ -127,10 +127,10 @@ numeric_dy=[...]
 ## Library example
 
 ```rust
-use gradient_lab::graph::Graph;
-use gradient_lab::tensor::Tensor;
+use eigenvoid::graph::Graph;
+use eigenvoid::tensor::Tensor;
 
-fn main() -> gradient_lab::Result<()> {
+fn main() -> eigenvoid::Result<()> {
     let mut graph = Graph::new();
     let x = graph.leaf(Tensor::scalar(2.0));
     let y = graph.leaf(Tensor::scalar(3.0));
@@ -193,7 +193,7 @@ Methodology and caveats:
 Model files are text, versioned, and human-inspectable:
 
 ```text
-gradient-lab model v1
+eigenvoid model v1
 kind linear
 tensor w 4 1
 1.0e0

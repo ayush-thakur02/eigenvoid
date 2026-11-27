@@ -4,17 +4,17 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use gradient_lab::graph::Graph;
-use gradient_lab::io::save_model;
-use gradient_lab::kmeans::KMeans;
-use gradient_lab::models::{
+use eigenvoid::graph::Graph;
+use eigenvoid::io::save_model;
+use eigenvoid::kmeans::KMeans;
+use eigenvoid::models::{
     make_blobs, make_linear_data, make_logistic_data, LinearRegression, LogisticRegression,
     SoftmaxRegression,
 };
-use gradient_lab::optim::{Adam, Sgd};
-use gradient_lab::rng::Rng;
-use gradient_lab::tensor::Tensor;
-use gradient_lab::Result;
+use eigenvoid::optim::{Adam, Sgd};
+use eigenvoid::rng::Rng;
+use eigenvoid::tensor::Tensor;
+use eigenvoid::Result;
 
 fn main() {
     if let Err(error) = run() {
@@ -40,7 +40,7 @@ fn run() -> Result<()> {
             print_usage();
             Ok(())
         }
-        other => Err(gradient_lab::Error::input(format!(
+        other => Err(eigenvoid::Error::input(format!(
             "unknown command {other:?}; run with --help"
         ))),
     }
@@ -71,7 +71,7 @@ fn train_linear(options: &HashMap<String, String>) -> Result<()> {
             model.fit(&x, &y, epochs, &mut optimizer)?
         }
         other => {
-            return Err(gradient_lab::Error::input(format!(
+            return Err(eigenvoid::Error::input(format!(
                 "unknown optimizer {other:?}"
             )))
         }
@@ -289,7 +289,7 @@ fn usize_option(
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| gradient_lab::Error::input(format!("{name} must be an integer"))),
+            .map_err(|_| eigenvoid::Error::input(format!("{name} must be an integer"))),
         None => Ok(default),
     }
 }
@@ -298,7 +298,7 @@ fn u64_option(options: &HashMap<String, String>, name: &str, default: u64) -> Re
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| gradient_lab::Error::input(format!("{name} must be an integer"))),
+            .map_err(|_| eigenvoid::Error::input(format!("{name} must be an integer"))),
         None => Ok(default),
     }
 }
@@ -307,7 +307,7 @@ fn f64_option(options: &HashMap<String, String>, name: &str, default: f64) -> Re
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| gradient_lab::Error::input(format!("{name} must be numeric"))),
+            .map_err(|_| eigenvoid::Error::input(format!("{name} must be numeric"))),
         None => Ok(default),
     }
 }
@@ -315,10 +315,10 @@ fn f64_option(options: &HashMap<String, String>, name: &str, default: f64) -> Re
 fn print_usage() {
     println!(
         "\
-gradient-lab — reverse-mode autodiff and classical models
+eigenvoid — reverse-mode autodiff and classical models
 
 USAGE:
-  gradient-lab <command> [options]
+  eigenvoid <command> [options]
 
 COMMANDS:
   train-linear     Fit linear regression

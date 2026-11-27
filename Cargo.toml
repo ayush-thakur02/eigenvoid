@@ -1,5 +1,5 @@
 [package]
-name = "gradient-lab"
+name = "eigenvoid"
 version = "0.1.0"
 edition = "2021"
 description = "Reverse-mode automatic differentiation and classical ML models from scratch in Rust"
@@ -9,11 +9,11 @@ keywords = ["autodiff", "machine-learning", "gradient", "from-scratch"]
 categories = ["science", "algorithms"]
 
 [lib]
-name = "gradient_lab"
+name = "eigenvoid"
 path = "src/lib.rs"
 
 [[bin]]
-name = "gradient-lab"
+name = "eigenvoid"
 path = "src/main.rs"
 
 [[bin]]

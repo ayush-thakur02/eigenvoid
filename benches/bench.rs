@@ -7,12 +7,12 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use gradient_lab::graph::Graph;
-use gradient_lab::kmeans::KMeans;
-use gradient_lab::models::{make_linear_data, LinearRegression};
-use gradient_lab::optim::Sgd;
-use gradient_lab::rng::Rng;
-use gradient_lab::tensor::Tensor;
+use eigenvoid::graph::Graph;
+use eigenvoid::kmeans::KMeans;
+use eigenvoid::models::{make_linear_data, LinearRegression};
+use eigenvoid::optim::Sgd;
+use eigenvoid::rng::Rng;
+use eigenvoid::tensor::Tensor;
 
 fn main() {
     println!("benchmark,dimension,median_ms,p95_ms,arch,os");
@@ -52,7 +52,7 @@ fn main() {
     }
 
     for &points in &[1000usize, 5000] {
-        let (blobs, _, _) = gradient_lab::models::make_blobs(points, 4, 0.5, &mut rng);
+        let (blobs, _, _) = eigenvoid::models::make_blobs(points, 4, 0.5, &mut rng);
         measure("kmeans_iterations", points, 3, || {
             let mut model = KMeans::new(4, 10, 1e-9).unwrap();
             black_box(model.fit(&blobs, &mut rng).unwrap());

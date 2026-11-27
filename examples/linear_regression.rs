@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 //! Train linear regression on synthetic data.
 
-use gradient_lab::models::{make_linear_data, LinearRegression};
-use gradient_lab::optim::Sgd;
-use gradient_lab::rng::Rng;
+use eigenvoid::models::{make_linear_data, LinearRegression};
+use eigenvoid::optim::Sgd;
+use eigenvoid::rng::Rng;
 
-fn main() -> gradient_lab::Result<()> {
+fn main() -> eigenvoid::Result<()> {
     let mut rng = Rng::seeded(42);
     let (x, y, true_weights) = make_linear_data(256, 4, 0.01, &mut rng);
     let mut model = LinearRegression::new(4, &mut rng);

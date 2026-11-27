@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 //! Finite-difference gradient checks for every differentiable operation.
 
-use gradient_lab::graph::Graph;
-use gradient_lab::tensor::Tensor;
+use eigenvoid::graph::Graph;
+use eigenvoid::tensor::Tensor;
 
 fn evaluate<F>(values: &[Tensor], build: &F) -> (f64, Vec<Tensor>)
 where

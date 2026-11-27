@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //! Public API tests for tensor construction and arithmetic.
 
-use gradient_lab::tensor::Tensor;
+use eigenvoid::tensor::Tensor;
 
 #[test]
 fn construction_validates_element_count() {
