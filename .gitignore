@@ -1,0 +1,8 @@
+/target/
+**/*.rs.bk
+*.pdb
+*.model
+bench-results/
+results/
+.DS_Store
+.env

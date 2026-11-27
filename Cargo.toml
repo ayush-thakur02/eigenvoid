@@ -1,0 +1,26 @@
+[package]
+name = "gradient-lab"
+version = "0.1.0"
+edition = "2021"
+description = "Reverse-mode automatic differentiation and classical ML models from scratch in Rust"
+license = "MIT"
+readme = "README.md"
+keywords = ["autodiff", "machine-learning", "gradient", "from-scratch"]
+categories = ["science", "algorithms"]
+
+[lib]
+name = "gradient_lab"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gradient-lab"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench"
+path = "benches/bench.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
